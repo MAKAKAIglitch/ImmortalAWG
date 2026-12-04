@@ -134,7 +134,7 @@ jobs:
           fi
 
           cat > RELEASE-NOTES.md <<'EOF'
-          ## ImmortalAmnezia — ImmortalWrt 24.10.7 / rockchip-armv8
+          ## ImmortalAWG — ImmortalWrt 24.10.7 / rockchip-armv8
 
           This release contains the verified AmneziaWG IPK bundle and SHA-256 checksums.
 
