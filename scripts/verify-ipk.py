@@ -29,7 +29,7 @@ def ar_members(data: bytes):
 
 def control_archives(data: bytes):
     """Yield control.tar payloads from both legacy ar and tar-based IPKs."""
-    if data.startswith(b"!<arch>\\n"):
+    if data.startswith(b"!<arch>\n"):
         for name, payload in ar_members(data):
             if name.startswith("control.tar"):
                 yield payload
