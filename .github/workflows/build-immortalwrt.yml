@@ -97,8 +97,8 @@ jobs:
         run: |
           set -euo pipefail
           cd "$SDK_DIR"
-          ./scripts/feeds update luci
-          ./scripts/feeds install luci-base
+          ./scripts/feeds update -a
+          ./scripts/feeds install -a
           mkdir -p package/immortal-amnezia
           cp -a "$GITHUB_WORKSPACE/awg-upstream/kmod-amneziawg" package/immortal-amnezia/
           cp -a "$GITHUB_WORKSPACE/awg-upstream/amneziawg-tools" package/immortal-amnezia/
