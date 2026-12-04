@@ -2,7 +2,6 @@
 """Offline tests for the IPK metadata/ABI gate."""
 from __future__ import annotations
 
-import gzip
 import io
 import subprocess
 import sys
