@@ -83,6 +83,8 @@ def main() -> int:
         "kmod-amneziawg": "kernel module",
         "amneziawg-tools": "userspace tools",
         "luci-proto-amneziawg": "LuCI/netifd protocol",
+        "luci-lib-uqr": "LuCI QR library dependency",
+        "resolveip": "DNS resolver dependency",
     }
     optional = {"luci-i18n-amneziawg-ru"}
     found: dict[str, Path] = {}
