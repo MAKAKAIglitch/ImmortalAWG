@@ -44,6 +44,16 @@ The fork's published generic releases are not assumed compatible with ImmortalWr
 - Official release SDK and build configuration are fetched from `downloads.immortalwrt.org/releases/24.10.7/targets/rockchip/armv8/`.
 - CI verifies SHA-256 for the SDK, `config.buildinfo`, and `feeds.buildinfo`; feed revisions are pinned from the release's own feed manifest.
 
+## resolveip package
+
+- Upstream repository: https://github.com/immortalwrt/immortalwrt
+- Release tag: `v24.10.7`
+- Immutable commit: `4d0b5cb709a111add123018c7ce4941997e78fec`
+- The annotated tag signature is reported valid by GitHub.
+- Source path: `package/network/utils/resolveip/src/resolveip.c`
+- License: GPL-2.0.
+- The SDK does not expose the original `package/network/utils/resolveip/compile` target. ImmortalAmnezia therefore vendors the C source from the exact release commit and uses a small local package recipe to stage and compile it inside the same SDK. The C source is kept unchanged.
+
 ## Zapret Manager / Steer integration
 
 The user's installed manager is StressOzz/Zapret-Manager:
