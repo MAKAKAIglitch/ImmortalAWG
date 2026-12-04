@@ -100,6 +100,19 @@ def main() -> int:
                 f"{package}: wrong architecture {fields.get('Architecture')!r}"
             )
         depends = fields.get("Depends", "")
+        if package == "luci-proto-amneziawg":
+            dependency_names = {
+                item.strip().split()[0].split("(")[0]
+                for item in depends.split(",")
+                if item.strip()
+            }
+            required_luci_dependencies = {"luci-lib-uqr", "resolveip"}
+            missing_luci_dependencies = required_luci_dependencies - dependency_names
+            if missing_luci_dependencies:
+                raise SystemExit(
+                    "luci-proto-amneziawg metadata is missing dependencies: "
+                    + ", ".join(sorted(missing_luci_dependencies))
+                )
         if package == "kmod-amneziawg":
             exact = re.compile(
                 r"kernel\s*\(\s*=\s*" + re.escape(args.kernel_abi) + r"\s*\)"
