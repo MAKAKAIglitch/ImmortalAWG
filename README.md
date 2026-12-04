@@ -70,7 +70,7 @@ Workflow:
 
 ## Проверенная сборка
 
-- Workflow run: [Build AmneziaWG for ImmortalWrt — #8](https://github.com/MAKAKAIglitch/ImmortalAmnezia/actions/runs/47388155368).
+- Workflow run: [Build AmneziaWG for ImmortalWrt — #8](https://github.com/MAKAKAIglitch/ImmortalAWG/actions/runs/47388155368).
 - Артефакт: `immortal-amnezia-24.10.7-rockchip-armv8` (6 IPK-пакетов и `BUILD-INFO.txt`).
 - SHA-256 исходного ZIP Actions artifact: `12f897e6b29b7f2bbb43e2629b12d06c23639f53f8c081096765cb18abb1e5e1`.
 - Артефакт Actions временный и истекает 2027-01-03; для долговременной раздачи используется отдельный ручной workflow публикации Release.
