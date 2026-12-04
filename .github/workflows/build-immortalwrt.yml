@@ -128,7 +128,7 @@ jobs:
           make package/immortal-amnezia/amneziawg-tools/compile V=s
           make package/immortal-amnezia/luci-proto-amneziawg/compile V=s
           mkdir -p "$GITHUB_WORKSPACE/dist"
-          find bin -type f \( -name 'kmod-amneziawg_*.ipk' -o -name 'amneziawg-tools_*.ipk' -o -name 'luci-proto-amneziawg_*.ipk' \) -exec cp -v {} "$GITHUB_WORKSPACE/dist/" \;
+          find bin -type f \( -name 'kmod-amneziawg_*.ipk' -o -name 'amneziawg-tools_*.ipk' -o -name 'luci-proto-amneziawg_*.ipk' -o -name 'luci-i18n-amneziawg-ru_*.ipk' \) -exec cp -v {} "$GITHUB_WORKSPACE/dist/" \;
           test -n "$(find "$GITHUB_WORKSPACE/dist" -name 'kmod-amneziawg_*.ipk' -print -quit)"
           test -n "$(find "$GITHUB_WORKSPACE/dist" -name 'amneziawg-tools_*.ipk' -print -quit)"
           test -n "$(find "$GITHUB_WORKSPACE/dist" -name 'luci-proto-amneziawg_*.ipk' -print -quit)"
