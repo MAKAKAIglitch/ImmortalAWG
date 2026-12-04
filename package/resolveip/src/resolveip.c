@@ -90,7 +90,7 @@ int main(int argc, char **argv)
 		if (!inet_ntop(rp->ai_family, addr, ipaddr, INET6_ADDRSTRLEN - 1))
 			exit(3);
 
-		printf("%s\\n", ipaddr);
+		printf("%s\n", ipaddr);
 	}
 
 	freeaddrinfo(res);
