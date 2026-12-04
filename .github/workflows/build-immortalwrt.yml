@@ -68,13 +68,16 @@ jobs:
           echo "SDK_FILE=$SDK_FILE" >> "$GITHUB_ENV"
           curl --fail --location --retry 3 --retry-all-errors "$BASE/$SDK_FILE" -o "$SDK_FILE"
           curl --fail --location --retry 3 --retry-all-errors "$BASE/sha256sums" -o sha256sums
-          grep -F "  $SDK_FILE" sha256sums > sdk.sha256
+          awk -v name="$SDK_FILE" '$2 == name || $2 == "./" name { print }' sha256sums > sdk.sha256
+          test -s sdk.sha256 || { echo "::error::SDK checksum entry is missing"; exit 1; }
           sha256sum --check sdk.sha256
           curl --fail --location --retry 3 --retry-all-errors "$BASE/config.buildinfo" -o config.buildinfo
-          grep -F "  config.buildinfo" sha256sums > config.sha256
+          awk '$2 == "config.buildinfo" || $2 == "./config.buildinfo" { print }' sha256sums > config.sha256
+          test -s config.sha256 || { echo "::error::config.buildinfo checksum entry is missing"; exit 1; }
           sha256sum --check config.sha256
           curl --fail --location --retry 3 --retry-all-errors "$BASE/feeds.buildinfo" -o feeds.buildinfo
-          grep -F "  feeds.buildinfo" sha256sums > feeds.sha256
+          awk '$2 == "feeds.buildinfo" || $2 == "./feeds.buildinfo" { print }' sha256sums > feeds.sha256
+          test -s feeds.sha256 || { echo "::error::feeds.buildinfo checksum entry is missing"; exit 1; }
           sha256sum --check feeds.sha256
           mkdir sdk
           case "$SDK_FILE" in
