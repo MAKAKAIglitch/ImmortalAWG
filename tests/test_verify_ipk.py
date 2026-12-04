@@ -76,7 +76,7 @@ class VerifyIpkTests(unittest.TestCase):
                  "aarch64_generic", "kmod-amneziawg")
         make_ipk(self.directory / "luci-proto-amneziawg.ipk",
                  "luci-proto-amneziawg", "all",
-                 "amneziawg-tools luci-lib-uqr resolveip")
+                 "amneziawg-tools, luci-lib-uqr, resolveip")
         make_ipk(self.directory / "luci-lib-uqr.ipk", "luci-lib-uqr",
                  "all", "libc")
         make_ipk(self.directory / "resolveip.ipk", "resolveip",
@@ -106,7 +106,7 @@ class VerifyIpkTests(unittest.TestCase):
                      "aarch64_generic", "kmod-amneziawg")
         make_tar_ipk(self.directory / "luci-proto-amneziawg.ipk",
                      "luci-proto-amneziawg", "all",
-                     "amneziawg-tools luci-lib-uqr resolveip")
+                     "amneziawg-tools, luci-lib-uqr, resolveip")
         make_tar_ipk(self.directory / "luci-lib-uqr.ipk", "luci-lib-uqr",
                      "all", "libc")
         make_tar_ipk(self.directory / "resolveip.ipk", "resolveip",
