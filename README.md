@@ -26,7 +26,7 @@
 - `amneziawg-tools` — утилиты AWG, если они нужны выбранной реализации.
 - `luci-proto-amneziawg` — протокол LuCI/netifd для создания интерфейса.
 - `luci-lib-uqr` — обязательная библиотека LuCI, используемая AWG-протоколом.
-- `resolveip` — обязательная утилита разрешения имён для LuCI-протокола.
+- `resolveip` — обязательная утилита разрешения имён для LuCI-протокола; собирается локальным рецептом из C-кода, закреплённого за подписанным релизом ImmortalWrt 24.10.7.
 - `luci-i18n-amneziawg-ru` — необязательный русский перевод, если он собирается из PO-файлов upstream.
 - Интеграция с Steer: AWG-интерфейс должен обнаруживаться и выбираться как VPN-туннель.
 - Проверка метаданных пакета и ABI до публикации релиза.
@@ -50,7 +50,7 @@
 
 Workflow:
 1. Загружает SDK, `config.buildinfo` и `feeds.buildinfo` с `downloads.immortalwrt.org`, проверяет SHA-256 каждого файла по официальному `sha256sums`, восстанавливает конфигурацию сборки и фиксирует feed revisions самого релиза.
-2. Собирает `kmod-amneziawg`, `amneziawg-tools`, `luci-proto-amneziawg`, а также `luci-lib-uqr` и `resolveip` из feed revisions того же официального SDK.
+2. Собирает `kmod-amneziawg`, `amneziawg-tools`, `luci-proto-amneziawg`, а также `luci-lib-uqr` из feed revisions SDK и `resolveip` из исходника официального тега ImmortalWrt `v24.10.7` (commit `4d0b5cb709a111add123018c7ce4941997e78fec`).
 3. Извлекает IPK control metadata, проверяет архитектуру всех обязательных пакетов, наличие двух зависимостей LuCI-протокола и точное `Depends: kernel (= ...)`; необязательный русский LuCI-перевод проверяется, если собран.
 4. Завершает сборку ошибкой, если ABI отличается от указанного. Несовместимые пакеты не загружаются как артефакты.
 5. При успехе сохраняет IPK и `BUILD-INFO.txt` как Actions artifact; build info содержит SHA-256 исходного SDK, build-конфигурации, feed revisions и каждого IPK.
