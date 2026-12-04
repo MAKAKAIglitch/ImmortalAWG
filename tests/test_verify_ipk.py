@@ -80,6 +80,20 @@ class VerifyIpkTests(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("wrong architecture", result.stderr)
 
+    def test_optional_russian_translation_is_accepted(self) -> None:
+        make_ipk(self.directory / "luci-i18n-amneziawg-ru.ipk",
+                 "luci-i18n-amneziawg-ru", "all", "luci-proto-amneziawg")
+        result = self.run_verifier(GOOD_ABI)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("optional package luci-i18n-amneziawg-ru", result.stdout)
+
+    def test_optional_package_wrong_architecture_is_rejected(self) -> None:
+        make_ipk(self.directory / "luci-i18n-amneziawg-ru.ipk",
+                 "luci-i18n-amneziawg-ru", "x86_64", "luci-proto-amneziawg")
+        result = self.run_verifier(GOOD_ABI)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("wrong architecture", result.stderr)
+
 
 if __name__ == "__main__":
     unittest.main()
