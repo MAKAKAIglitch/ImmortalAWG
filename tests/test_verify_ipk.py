@@ -92,6 +92,15 @@ class VerifyIpkTests(unittest.TestCase):
             check=False, capture_output=True, text=True,
         )
 
+    def test_resolveip_source_is_pinned_to_immortalwrt_release(self) -> None:
+        recipe = (ROOT / "package" / "resolveip" / "Makefile").read_text()
+        source = (ROOT / "package" / "resolveip" / "src" / "resolveip.c").read_text()
+        provenance = (ROOT / "package" / "resolveip" / "UPSTREAM.md").read_text()
+        self.assertIn("PKG_NAME:=resolveip", recipe)
+        self.assertIn("$(CURDIR)/src/resolveip.c", recipe)
+        self.assertIn("4d0b5cb709a111add123018c7ce4941997e78fec", provenance)
+        self.assertIn(r'printf("%s\\n", ipaddr);', source)
+
     def test_exact_abi_and_required_packages_pass(self) -> None:
         result = self.run_verifier(GOOD_ABI)
         self.assertEqual(result.returncode, 0, result.stderr)
