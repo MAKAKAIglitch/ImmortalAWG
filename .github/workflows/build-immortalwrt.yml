@@ -106,6 +106,7 @@ jobs:
           ./scripts/feeds update -a
           ./scripts/feeds install -a
           mkdir -p package/immortal-amnezia
+          cp -a "$GITHUB_WORKSPACE/package/resolveip" package/immortal-amnezia/
           cp -a "$GITHUB_WORKSPACE/awg-upstream/kmod-amneziawg" package/immortal-amnezia/
           cp -a "$GITHUB_WORKSPACE/awg-upstream/amneziawg-tools" package/immortal-amnezia/
           cp -a "$GITHUB_WORKSPACE/awg-upstream/luci-proto-amneziawg" package/immortal-amnezia/
@@ -141,7 +142,7 @@ jobs:
         run: |
           set -euo pipefail
           cd "$SDK_DIR"
-          make package/network/utils/resolveip/compile V=s
+          make package/immortal-amnezia/resolveip/compile V=s
           make package/feeds/luci/luci-lib-uqr/compile V=s
           make package/immortal-amnezia/kmod-amneziawg/compile V=s
           make package/immortal-amnezia/amneziawg-tools/compile V=s
