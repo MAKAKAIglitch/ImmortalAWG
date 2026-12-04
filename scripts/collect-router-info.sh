@@ -1,5 +1,5 @@
 #!/bin/sh
-# Read-only diagnostic collector for ImmortalAmnezia.
+# Read-only diagnostic collector for ImmortalAWG.
 # Does not print network credentials, UCI configs, public IPs, hostnames or MAC addresses.
 set -eu
 
