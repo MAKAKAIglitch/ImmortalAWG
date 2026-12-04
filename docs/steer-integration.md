@@ -23,7 +23,7 @@ The manager checks for:
 
 It may also offer the optional Russian translation package `luci-i18n-amneziawg-ru`.
 
-The backend's `_st_install_awg` routine returns immediately when the kernel module is loaded, the `awg` command exists, and the netifd protocol file is present. If the required stack is missing, it attempts to download packages from its configured standard OpenWrt release mirrors. ImmortalAmnezia must therefore install the complete native stack first, so Steer can use it without attempting an incompatible standard-OpenWrt kmod download.
+The backend's `_st_install_awg` routine returns immediately when the kernel module is loaded, the `awg` command exists, and the netifd protocol file is present. If the required stack is missing, it attempts to download packages from its configured standard OpenWrt release mirrors. ImmortalAWG must therefore install the complete native stack first, so Steer can use it without attempting an incompatible standard-OpenWrt kmod download.
 
 ## Expected user workflow
 
