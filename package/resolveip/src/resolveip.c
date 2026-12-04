@@ -25,10 +25,10 @@ static void abort_query(int sig)
 static void show_usage(void)
 {
 	printf("Usage:\n");
-	printf("\tresolveip -h\n");
-	printf("\tresolveip [-t timeout] hostname\n");
-	printf("\tresolveip -4 [-t timeout] hostname\n");
-	printf("\tresolveip -6 [-t timeout] hostname\n");
+	printf("	resolveip -h\n");
+	printf("	resolveip [-t timeout] hostname\n");
+	printf("	resolveip -4 [-t timeout] hostname\n");
+	printf("	resolveip -6 [-t timeout] hostname\n");
 	exit(255);
 }
 
@@ -39,7 +39,7 @@ int main(int argc, char **argv)
 	char ipaddr[INET6_ADDRSTRLEN];
 	void *addr;
 	struct addrinfo *res, *rp;
-	struct sigaction sa = { .sa_handler = &abort_query };
+	struct sigaction sa = {	.sa_handler = &abort_query };
 	struct addrinfo hints = {
 		.ai_family   = AF_UNSPEC,
 		.ai_socktype = SOCK_STREAM,
