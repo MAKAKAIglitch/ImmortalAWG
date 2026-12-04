@@ -65,11 +65,12 @@ def main() -> int:
         "amneziawg-tools": "userspace tools",
         "luci-proto-amneziawg": "LuCI/netifd protocol",
     }
+    optional = {"luci-i18n-amneziawg-ru"}
     found: dict[str, Path] = {}
     for ipk in sorted(args.directory.glob("*.ipk")):
         fields = control_fields(ipk)
         package = fields.get("Package", "")
-        if package not in expected:
+        if package not in expected and package not in optional:
             continue
         if package in found:
             raise SystemExit(f"Duplicate package: {package}")
@@ -93,6 +94,11 @@ def main() -> int:
     missing = set(expected) - set(found)
     if missing:
         raise SystemExit("Missing required packages: " + ", ".join(sorted(missing)))
+    for package in sorted(optional):
+        if package in found:
+            print(f"OK: optional package {package}")
+        else:
+            print(f"INFO: optional package {package} was not produced")
     print("All required IPK metadata checks passed.")
     return 0
 
