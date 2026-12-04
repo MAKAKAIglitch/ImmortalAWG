@@ -28,7 +28,7 @@ The two source tags were resolved through the GitHub refs API. The CI replaces t
 - GitHub metadata at review time: 348 stars, 83 forks; public, non-archived; last pushed 2026-12-03.
 - Pinned package-recipe commit: `7c92bf59fd028621adf0572415b91d532faed3c5`.
 - The commit is not signed by GitHub's verified-signature mechanism. The project pins its full SHA and separately pins the two upstream Amnezia source commits above.
-- The package recipes build three components: `kmod-amneziawg`, `amneziawg-tools`, and `luci-proto-amneziawg`.
+- The pinned AWG package recipes build three components: `kmod-amneziawg`, `amneziawg-tools`, and `luci-proto-amneziawg`. The build also bundles `luci-lib-uqr` (MIT, LuCI feed) and `resolveip` (GPL-2.0, ImmortalWrt base tree) from the exact SDK/feed revisions because they are declared runtime dependencies of `luci-proto-amneziawg`.
 - The LuCI package contains Russian PO translations; the build optionally captures `luci-i18n-amneziawg-ru`.
 - The fork has no repository-level license declaration. Keep the upstream license notices; do not relicense copied files.
 
@@ -57,7 +57,7 @@ Before a package can be offered for installation, inspect the generated IPK cont
 
 `kernel (= 6.6.159~23375d261da0c0e9da36857794905cf7-r1)`
 
-Also require `aarch64_generic` (or `all` for architecture-independent LuCI files). The expected version must be cross-checked against the router `Version` field from `opkg status kernel`; do not use the kmods directory key as the package dependency. A kernel release number, target name, or architecture match alone is insufficient.
+Also require `aarch64_generic` (or `all` for architecture-independent LuCI files), and include both `luci-lib-uqr` and `resolveip` in the bundle. The expected version must be cross-checked against the router `Version` field from `opkg status kernel`; do not use the kmods directory key as the package dependency. A kernel release number, target name, or architecture match alone is insufficient.
 
 ## References
 
