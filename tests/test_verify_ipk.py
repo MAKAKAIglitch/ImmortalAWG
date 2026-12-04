@@ -12,7 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 VERIFIER = ROOT / "scripts" / "verify-ipk.py"
-GOOD_ABI = "6.6.159-1-23375d261da0c0e9da36857794905cf7"
+GOOD_ABI = "6.6.159~23375d261da0c0e9da36857794905cf7-r1"
 
 
 def make_ipk(path: Path, package: str, architecture: str, depends: str) -> None:
@@ -71,7 +71,7 @@ class VerifyIpkTests(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory()
         self.directory = Path(self.temp.name)
         make_ipk(self.directory / "kmod-amneziawg.ipk", "kmod-amneziawg",
-                 "aarch64_generic", f"kernel (= {GOOD_ABI})")
+                 "aarch64_generic", f"kernel (={GOOD_ABI})")
         make_ipk(self.directory / "amneziawg-tools.ipk", "amneziawg-tools",
                  "aarch64_generic", "kmod-amneziawg")
         make_ipk(self.directory / "luci-proto-amneziawg.ipk",
@@ -96,7 +96,7 @@ class VerifyIpkTests(unittest.TestCase):
         for path in self.directory.glob("*.ipk"):
             path.unlink()
         make_tar_ipk(self.directory / "kmod-amneziawg.ipk", "kmod-amneziawg",
-                     "aarch64_generic", f"kernel (= {GOOD_ABI})")
+                     "aarch64_generic", f"kernel (={GOOD_ABI})")
         make_tar_ipk(self.directory / "amneziawg-tools.ipk", "amneziawg-tools",
                      "aarch64_generic", "kmod-amneziawg")
         make_tar_ipk(self.directory / "luci-proto-amneziawg.ipk",
@@ -105,13 +105,13 @@ class VerifyIpkTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
 
     def test_wrong_kernel_abi_is_rejected(self) -> None:
-        result = self.run_verifier("6.6.159-1-" + "a" * 32)
+        result = self.run_verifier("6.6.159~" + "a" * 32 + "-r1")
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("ABI MISMATCH", result.stderr)
 
     def test_wrong_architecture_is_rejected(self) -> None:
         path = self.directory / "kmod-amneziawg.ipk"
-        make_ipk(path, "kmod-amneziawg", "x86_64", f"kernel (= {GOOD_ABI})")
+        make_ipk(path, "kmod-amneziawg", "x86_64", f"kernel (={GOOD_ABI})")
         result = self.run_verifier(GOOD_ABI)
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("wrong architecture", result.stderr)
