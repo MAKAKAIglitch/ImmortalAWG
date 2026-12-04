@@ -52,7 +52,7 @@ The fork's published generic releases are not assumed compatible with ImmortalWr
 - The annotated tag signature is reported valid by GitHub.
 - Source path: `package/network/utils/resolveip/src/resolveip.c`
 - License: GPL-2.0.
-- The SDK does not expose the original `package/network/utils/resolveip/compile` target. ImmortalAmnezia therefore vendors the C source from the exact release commit and uses a small local package recipe to stage and compile it inside the same SDK. The C source is kept unchanged.
+- The SDK does not expose the original `package/network/utils/resolveip/compile` target. ImmortalAWG therefore vendors the C source from the exact release commit and uses a small local package recipe to stage and compile it inside the same SDK. The C source is kept unchanged.
 
 ## Zapret Manager / Steer integration
 
