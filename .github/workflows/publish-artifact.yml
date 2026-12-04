@@ -128,7 +128,7 @@ jobs:
         run: |
           set -euo pipefail
           tag="immortalwrt-24.10.7-rockchip-armv8-build.$RUN_NUMBER"
-          if gh release view "$tag" >/dev/null 2>&1; then
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             echo "::error::Release $tag already exists"
             exit 1
           fi
@@ -149,7 +149,7 @@ jobs:
 
           printf '\nBuild source commit: %s\nPreserve upstream license notices; see `THIRD_PARTY_NOTICES.md` in the source repository.\n' "$BUILD_SHA" >> RELEASE-NOTES.md
 
-          gh release create "$tag" \
+          gh release create "$tag" --repo "$GITHUB_REPOSITORY" \
             "$ASSET#AmneziaWG IPK bundle (ZIP)" \
             "SHA256SUMS.txt#SHA-256 checksums" \
             --target "$GITHUB_SHA" \
