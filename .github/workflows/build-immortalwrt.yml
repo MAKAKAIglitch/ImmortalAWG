@@ -27,6 +27,8 @@ jobs:
       EXPECTED_KERNEL_ABI: ${{ inputs.expected_kernel_abi }}
       AWG_REPOSITORY: "https://github.com/2Grey/awg-openwrt.git"
       AWG_COMMIT: "7c92bf59fd028621adf0572415b91d532faed3c5"
+      AWG_KERNEL_SOURCE_COMMIT: "63ed35de3d3f135b17e8eae0b84949e7700303be"
+      AWG_TOOLS_SOURCE_COMMIT: "ee0f0a9aa34ff0a0da4b3433b9512781cfe02843"
     steps:
       - name: Checkout ImmortalAmnezia
         uses: actions/checkout@v4
@@ -115,6 +117,10 @@ jobs:
           cp -a "$GITHUB_WORKSPACE/awg-upstream/kmod-amneziawg" package/immortal-amnezia/
           cp -a "$GITHUB_WORKSPACE/awg-upstream/amneziawg-tools" package/immortal-amnezia/
           cp -a "$GITHUB_WORKSPACE/awg-upstream/luci-proto-amneziawg" package/immortal-amnezia/
+          sed -i "s#^PKG_SOURCE_VERSION:=v3.1.20261113-02$#PKG_SOURCE_VERSION:=$AWG_KERNEL_SOURCE_COMMIT#" package/immortal-amnezia/kmod-amneziawg/Makefile
+          sed -i "s#^PKG_SOURCE_VERSION:=v\$(PKG_VERSION)$#PKG_SOURCE_VERSION:=$AWG_TOOLS_SOURCE_COMMIT#" package/immortal-amnezia/amneziawg-tools/Makefile
+          grep -F "PKG_SOURCE_VERSION:=$AWG_KERNEL_SOURCE_COMMIT" package/immortal-amnezia/kmod-amneziawg/Makefile
+          grep -F "PKG_SOURCE_VERSION:=$AWG_TOOLS_SOURCE_COMMIT" package/immortal-amnezia/amneziawg-tools/Makefile
           for pkg in kmod-amneziawg amneziawg-tools luci-proto-amneziawg; do
             sed -i -E "/^(# )?CONFIG_PACKAGE_${pkg}(=| is not set)/d" .config
             printf "CONFIG_PACKAGE_%s=m\\n" "$pkg" >> .config
@@ -146,6 +152,8 @@ jobs:
             echo "Target: $TARGET/$SUBTARGET"
             echo "Kernel ABI: $EXPECTED_KERNEL_ABI"
             echo "AWG package recipes: 2Grey/awg-openwrt@$AWG_COMMIT"
+            echo "AWG kernel source: amnezia-vpn/amneziawg-linux-kernel-module@$AWG_KERNEL_SOURCE_COMMIT"
+            echo "AWG tools source: amnezia-vpn/amneziawg-tools@$AWG_TOOLS_SOURCE_COMMIT"
             echo
             sha256sum dist/*.ipk
           } > dist/BUILD-INFO.txt
