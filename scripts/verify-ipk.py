@@ -99,8 +99,10 @@ def main() -> int:
             )
         depends = fields.get("Depends", "")
         if package == "kmod-amneziawg":
-            exact = re.escape(f"kernel (= {args.kernel_abi})")
-            if not re.search(exact, depends):
+            exact = re.compile(
+                r"kernel\s*\(\s*=\s*" + re.escape(args.kernel_abi) + r"\s*\)"
+            )
+            if not exact.search(depends):
                 raise SystemExit(
                     f"ABI MISMATCH: {package} Depends={depends!r}; "
                     f"expected kernel (= {args.kernel_abi})"
