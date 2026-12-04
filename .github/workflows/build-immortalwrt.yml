@@ -29,6 +29,7 @@ jobs:
       AWG_COMMIT: "7c92bf59fd028621adf0572415b91d532faed3c5"
       AWG_KERNEL_SOURCE_COMMIT: "63ed35de3d3f135b17e8eae0b84949e7700303be"
       AWG_TOOLS_SOURCE_COMMIT: "ee0f0a9aa34ff0a0da4b3433b9512781cfe02843"
+      RESOLVEIP_SOURCE_COMMIT: "4d0b5cb709a111add123018c7ce4941997e78fec"
     steps:
       - name: Checkout ImmortalAmnezia
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -107,6 +108,8 @@ jobs:
           ./scripts/feeds install -a
           mkdir -p package/immortal-amnezia
           cp -a "$GITHUB_WORKSPACE/package/resolveip" package/immortal-amnezia/
+          grep -F "$RESOLVEIP_SOURCE_COMMIT" "$GITHUB_WORKSPACE/package/resolveip/UPSTREAM.md"
+          test -s package/immortal-amnezia/resolveip/src/resolveip.c
           cp -a "$GITHUB_WORKSPACE/awg-upstream/kmod-amneziawg" package/immortal-amnezia/
           cp -a "$GITHUB_WORKSPACE/awg-upstream/amneziawg-tools" package/immortal-amnezia/
           cp -a "$GITHUB_WORKSPACE/awg-upstream/luci-proto-amneziawg" package/immortal-amnezia/
@@ -135,7 +138,7 @@ jobs:
             printf "CONFIG_PACKAGE_%s=m\\n" "$pkg" >> .config
           done
           make defconfig
-          grep -E '^(CONFIG_TARGET_rockchip|CONFIG_TARGET_rockchip_armv8|CONFIG_PACKAGE_(kmod-amneziawg|amneziawg-tools|luci-proto-amneziawg))=' .config
+          grep -E '^(CONFIG_TARGET_rockchip|CONFIG_TARGET_rockchip_armv8|CONFIG_PACKAGE_(kmod-amneziawg|amneziawg-tools|luci-proto-amneziawg|luci-lib-uqr|resolveip))=' .config
 
       - name: Build native kernel module and companion packages
         shell: bash
@@ -167,9 +170,10 @@ jobs:
             echo "AWG package recipes: 2Grey/awg-openwrt@$AWG_COMMIT"
             echo "AWG kernel source: amnezia-vpn/amneziawg-linux-kernel-module@$AWG_KERNEL_SOURCE_COMMIT"
             echo "AWG tools source: amnezia-vpn/amneziawg-tools@$AWG_TOOLS_SOURCE_COMMIT"
+            echo "resolveip source: immortalwrt/immortalwrt@$RESOLVEIP_SOURCE_COMMIT"
             echo "SDK archive: $SDK_FILE"
             echo "Official build inputs SHA-256:"
-            sha256sum "$SDK_FILE" config.buildinfo feeds.buildinfo
+            sha256sum "$SDK_FILE" config.buildinfo feeds.buildinfo "$GITHUB_WORKSPACE/package/resolveip/Makefile" "$GITHUB_WORKSPACE/package/resolveip/src/resolveip.c"
             echo
             echo "Built IPK SHA-256:"
             sha256sum dist/*.ipk
