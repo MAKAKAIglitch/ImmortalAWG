@@ -27,11 +27,30 @@ def ar_members(data: bytes):
         pos = start + size + (size % 2)
 
 
+def control_archives(data: bytes):
+    """Yield control.tar payloads from both legacy ar and tar-based IPKs."""
+    if data.startswith(b"!<arch>\\n"):
+        for name, payload in ar_members(data):
+            if name.startswith("control.tar"):
+                yield payload
+        return
+
+    # Newer OpenWrt package builders may wrap debian-binary,
+    # control.tar.* and data.tar.* in an outer tar archive.
+    try:
+        with tarfile.open(fileobj=io.BytesIO(data), mode="r:*") as outer:
+            for member in outer.getmembers():
+                if member.isfile() and member.name.rsplit("/", 1)[-1].startswith("control.tar"):
+                    raw = outer.extractfile(member)
+                    if raw is not None:
+                        yield raw.read()
+    except tarfile.TarError as exc:
+        raise ValueError("Unsupported IPK container (not ar or tar)") from exc
+
+
 def control_fields(ipk: Path) -> dict[str, str]:
     data = ipk.read_bytes()
-    for name, payload in ar_members(data):
-        if not name.startswith("control.tar"):
-            continue
+    for payload in control_archives(data):
         with tarfile.open(fileobj=io.BytesIO(payload), mode="r:*") as archive:
             member = next((m for m in archive.getmembers()
                            if m.name.lstrip("./") == "control"), None)
