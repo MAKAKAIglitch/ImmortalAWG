@@ -24,6 +24,7 @@
 - `kmod-amneziawg` — нативный модуль ядра.
 - `amneziawg-tools` — утилиты AWG, если они нужны выбранной реализации.
 - `luci-proto-amneziawg` — протокол LuCI/netifd для создания интерфейса.
+- `luci-i18n-amneziawg-ru` — необязательный русский перевод, если он собирается из PO-файлов upstream.
 - Интеграция с Steer: AWG-интерфейс должен обнаруживаться и выбираться как VPN-туннель.
 - Проверка метаданных пакета и ABI до публикации релиза.
 
@@ -47,7 +48,7 @@
 Workflow:
 1. Загружает SDK, `config.buildinfo` и `feeds.buildinfo` с `downloads.immortalwrt.org`, проверяет SHA-256 каждого файла по официальному `sha256sums`, восстанавливает конфигурацию сборки и фиксирует feed revisions самого релиза.
 2. Собирает `kmod-amneziawg`, `amneziawg-tools` и `luci-proto-amneziawg`.
-3. Извлекает IPK control metadata и проверяет архитектуру и точное `Depends: kernel (= ...)`.
+3. Извлекает IPK control metadata, проверяет архитектуру и точное `Depends: kernel (= ...)`; необязательный русский LuCI-перевод проверяется, если собран.
 4. Завершает сборку ошибкой, если ABI отличается от указанного. Несовместимые пакеты не загружаются как артефакты.
 5. При успехе сохраняет IPK и `BUILD-INFO.txt` как Actions artifact.
 
