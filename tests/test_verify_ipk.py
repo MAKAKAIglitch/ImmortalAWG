@@ -54,7 +54,7 @@ def make_tar_ipk(path: Path, package: str, architecture: str, depends: str) -> N
         info.size = len(control)
         archive.addfile(info, io.BytesIO(control))
     outer_buffer = io.BytesIO()
-    with tarfile.open(fileobj=outer_buffer, mode="w") as archive:
+    with tarfile.open(fileobj=outer_buffer, mode="w:gz") as archive:
         for name, payload in (
             ("debian-binary", b"2.0\n"),
             ("control.tar.gz", control_buffer.getvalue()),
