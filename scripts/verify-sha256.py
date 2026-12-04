@@ -7,8 +7,8 @@ import re
 import sys
 from pathlib import Path
 
-GNU = re.compile(r"^([0-9a-fA-F]{64})\\s+[* ]?(.+?)\\s*$")
-BSD = re.compile(r"^SHA256 \\((.+)\\) = ([0-9a-fA-F]{64})$")
+GNU = re.compile(r"^([0-9a-fA-F]{64})\s+[* ]?(.+?)\s*$")
+BSD = re.compile(r"^SHA256 \((.+)\) = ([0-9a-fA-F]{64})$")
 
 
 def normalize(name: str) -> str:
