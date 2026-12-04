@@ -31,7 +31,7 @@ jobs:
       AWG_TOOLS_SOURCE_COMMIT: "ee0f0a9aa34ff0a0da4b3433b9512781cfe02843"
     steps:
       - name: Checkout ImmortalAmnezia
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Install build dependencies
         run: |
@@ -175,7 +175,7 @@ jobs:
           } > dist/BUILD-INFO.txt
 
       - name: Upload verified packages
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: immortal-amnezia-24.10.7-rockchip-armv8
           path: dist/*
