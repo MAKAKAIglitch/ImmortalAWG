@@ -31,7 +31,7 @@ jobs:
       AWG_TOOLS_SOURCE_COMMIT: "ee0f0a9aa34ff0a0da4b3433b9512781cfe02843"
       RESOLVEIP_SOURCE_COMMIT: "4d0b5cb709a111add123018c7ce4941997e78fec"
     steps:
-      - name: Checkout ImmortalAmnezia
+      - name: Checkout ImmortalAWG
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Install build dependencies
