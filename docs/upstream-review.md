@@ -39,7 +39,8 @@ The fork's published generic releases are not assumed compatible with ImmortalWr
 - Target: `rockchip/armv8`
 - Package architecture: `aarch64_generic`
 - Firmware: ImmortalWrt 24.10.7
-- Router-reported kernel dependency: `6.6.159-1-23375d261da0c0e9da36857794905cf7`
+- Expected `kernel` package version from the official 24.10.7 SDK: `6.6.159~23375d261da0c0e9da36857794905cf7-r1`.
+- The similar string `6.6.159-1-23375d261da0c0e9da36857794905cf7` is the kmods feed directory key, not the `Depends: kernel (= ...)` version.
 - Official release SDK and build configuration are fetched from `downloads.immortalwrt.org/releases/24.10.7/targets/rockchip/armv8/`.
 - CI verifies SHA-256 for the SDK, `config.buildinfo`, and `feeds.buildinfo`; feed revisions are pinned from the release's own feed manifest.
 
@@ -54,11 +55,13 @@ Its backend accepts an existing interface whose UCI protocol is `amneziawg` thro
 
 Before a package can be offered for installation, inspect the generated IPK control metadata and require the exact dependency:
 
-`kernel (= 6.6.159-1-23375d261da0c0e9da36857794905cf7)`
+`kernel (= 6.6.159~23375d261da0c0e9da36857794905cf7-r1)`
 
-Also require `aarch64_generic` (or `all` for architecture-independent LuCI files). A version string, target name, or architecture match alone is insufficient.
+Also require `aarch64_generic` (or `all` for architecture-independent LuCI files). The expected version must be cross-checked against the router `Version` field from `opkg status kernel`; do not use the kmods directory key as the package dependency. A kernel release number, target name, or architecture match alone is insufficient.
 
 ## References
+
+- ImmortalWrt 24.10 kernel dependency formula (`include/kernel.mk`): https://github.com/immortalwrt/immortalwrt/blob/openwrt-24.10/include/kernel.mk
 
 - https://github.com/amnezia-vpn/amneziawg-linux-kernel-module
 - https://github.com/amnezia-vpn/amneziawg-tools
