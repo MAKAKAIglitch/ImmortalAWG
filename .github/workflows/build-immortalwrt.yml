@@ -70,6 +70,9 @@ jobs:
           curl --fail --location --retry 3 --retry-all-errors "$BASE/sha256sums" -o sha256sums
           grep -F "  $SDK_FILE" sha256sums > sdk.sha256
           sha256sum --check sdk.sha256
+          curl --fail --location --retry 3 --retry-all-errors "$BASE/config.buildinfo" -o config.buildinfo
+          grep -F "  config.buildinfo" sha256sums > config.sha256
+          sha256sum --check config.sha256
           mkdir sdk
           case "$SDK_FILE" in
             *.tar.zst) tar --zstd -xf "$SDK_FILE" -C sdk ;;
@@ -97,19 +100,18 @@ jobs:
         run: |
           set -euo pipefail
           cd "$SDK_DIR"
+          test -s "$GITHUB_WORKSPACE/config.buildinfo" || { echo "::error::Official release config.buildinfo is missing"; exit 1; }
+          cp "$GITHUB_WORKSPACE/config.buildinfo" .config
           ./scripts/feeds update -a
           ./scripts/feeds install -a
           mkdir -p package/immortal-amnezia
           cp -a "$GITHUB_WORKSPACE/awg-upstream/kmod-amneziawg" package/immortal-amnezia/
           cp -a "$GITHUB_WORKSPACE/awg-upstream/amneziawg-tools" package/immortal-amnezia/
           cp -a "$GITHUB_WORKSPACE/awg-upstream/luci-proto-amneziawg" package/immortal-amnezia/
-          cat > .config <<'EOF'
-          CONFIG_TARGET_rockchip=y
-          CONFIG_TARGET_rockchip_armv8=y
-          CONFIG_PACKAGE_kmod-amneziawg=m
-          CONFIG_PACKAGE_amneziawg-tools=m
-          CONFIG_PACKAGE_luci-proto-amneziawg=m
-          EOF
+          for pkg in kmod-amneziawg amneziawg-tools luci-proto-amneziawg; do
+            sed -i -E "/^(# )?CONFIG_PACKAGE_${pkg}(=| is not set)/d" .config
+            printf "CONFIG_PACKAGE_%s=m\\n" "$pkg" >> .config
+          done
           make defconfig
           grep -E '^(CONFIG_TARGET_rockchip|CONFIG_TARGET_rockchip_armv8|CONFIG_PACKAGE_(kmod-amneziawg|amneziawg-tools|luci-proto-amneziawg))=' .config
 
