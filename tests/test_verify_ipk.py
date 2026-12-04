@@ -43,10 +43,10 @@ def make_ipk(path: Path, package: str, architecture: str, depends: str) -> None:
 
 def make_tar_ipk(path: Path, package: str, architecture: str, depends: str) -> None:
     control = (
-        f"Package: {package}\\n"
-        "Version: 1\\n"
-        f"Architecture: {architecture}\\n"
-        f"Depends: {depends}\\n"
+        f"Package: {package}\n"
+        "Version: 1\n"
+        f"Architecture: {architecture}\n"
+        f"Depends: {depends}\n"
     ).encode()
     control_buffer = io.BytesIO()
     with tarfile.open(fileobj=control_buffer, mode="w:gz") as archive:
@@ -56,7 +56,7 @@ def make_tar_ipk(path: Path, package: str, architecture: str, depends: str) -> N
     outer_buffer = io.BytesIO()
     with tarfile.open(fileobj=outer_buffer, mode="w") as archive:
         for name, payload in (
-            ("debian-binary", b"2.0\\n"),
+            ("debian-binary", b"2.0\n"),
             ("control.tar.gz", control_buffer.getvalue()),
             ("data.tar.gz", b""),
         ):
