@@ -41,7 +41,7 @@
 
 ## Сборка
 
-В `.github/workflows/build-immortalwrt.yml` добавлена ручная GitHub Actions-сборка на официальном **ImmortalWrt 24.10.7 SDK** для `rockchip/armv8`. Workflow не использует OpenWrt SDK и не запускается по расписанию.
+В `.github/workflows/build-immortalwrt.yml` добавлена ручная GitHub Actions-сборка на официальном **ImmortalWrt 24.10.7 SDK** для `rockchip/armv8`. Workflow не использует OpenWrt SDK и не запускается по расписанию; внешние `actions/checkout` и `actions/upload-artifact` закреплены по commit SHA.
 
 Исходные рецепты берутся из `2Grey/awg-openwrt` по фиксированному commit `7c92bf59fd028621adf0572415b91d532faed3c5` (348 звёзд, 83 форка; commit без подтверждённой подписи). Сами исходники AmneziaWG также закреплены неизменяемыми commit SHA: kernel module `63ed35de3d3f135b17e8eae0b84949e7700303be`, tools `ee0f0a9aa34ff0a0da4b3433b9512781cfe02843`. На момент проверки официальные репозитории имели 570/146 и 315/91 звёзд/форков соответственно. Лицензии: kernel module и tools — GPL-2.0; LuCI-протокол — Apache-2.0.
 
