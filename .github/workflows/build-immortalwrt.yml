@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       expected_kernel_abi:
-        description: "Exact kernel package version from the target router"
+        description: "Exact Version field from `opkg status kernel` on the target router (not the kmods directory name)"
         required: true
-        default: "6.6.159-1-23375d261da0c0e9da36857794905cf7"
+        default: "6.6.159~23375d261da0c0e9da36857794905cf7-r1"
         type: string
 
 permissions:
@@ -49,8 +49,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          [[ "$EXPECTED_KERNEL_ABI" =~ ^6\.6\.[0-9]+-1-[0-9a-f]{32}$ ]] || {
-            echo "::error::Unexpected kernel ABI format/value: $EXPECTED_KERNEL_ABI"
+          [[ "$EXPECTED_KERNEL_ABI" =~ ^6\.6\.[0-9]+~[0-9a-f]{32}-r[0-9]+$ ]] || {
+            echo "::error::Expected kernel package version like 6.6.159~<32-hex-vermagic>-r1; got: $EXPECTED_KERNEL_ABI"
             exit 1
           }
           echo "Target: $TARGET/$SUBTARGET"
