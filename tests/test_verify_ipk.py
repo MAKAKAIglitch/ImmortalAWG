@@ -41,6 +41,31 @@ def make_ipk(path: Path, package: str, architecture: str, depends: str) -> None:
     path.write_bytes(b"!<arch>\n" + header + payload + (b"\n" if len(payload) % 2 else b""))
 
 
+def make_tar_ipk(path: Path, package: str, architecture: str, depends: str) -> None:
+    control = (
+        f"Package: {package}\\n"
+        "Version: 1\\n"
+        f"Architecture: {architecture}\\n"
+        f"Depends: {depends}\\n"
+    ).encode()
+    control_buffer = io.BytesIO()
+    with tarfile.open(fileobj=control_buffer, mode="w:gz") as archive:
+        info = tarfile.TarInfo("./control")
+        info.size = len(control)
+        archive.addfile(info, io.BytesIO(control))
+    outer_buffer = io.BytesIO()
+    with tarfile.open(fileobj=outer_buffer, mode="w") as archive:
+        for name, payload in (
+            ("debian-binary", b"2.0\\n"),
+            ("control.tar.gz", control_buffer.getvalue()),
+            ("data.tar.gz", b""),
+        ):
+            info = tarfile.TarInfo(name)
+            info.size = len(payload)
+            archive.addfile(info, io.BytesIO(payload))
+    path.write_bytes(outer_buffer.getvalue())
+
+
 class VerifyIpkTests(unittest.TestCase):
     def setUp(self) -> None:
         self.temp = tempfile.TemporaryDirectory()
@@ -66,6 +91,18 @@ class VerifyIpkTests(unittest.TestCase):
         result = self.run_verifier(GOOD_ABI)
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn("All required IPK metadata checks passed.", result.stdout)
+
+    def test_tar_container_ipk_is_supported(self) -> None:
+        for path in self.directory.glob("*.ipk"):
+            path.unlink()
+        make_tar_ipk(self.directory / "kmod-amneziawg.ipk", "kmod-amneziawg",
+                     "aarch64_generic", f"kernel (= {GOOD_ABI})")
+        make_tar_ipk(self.directory / "amneziawg-tools.ipk", "amneziawg-tools",
+                     "aarch64_generic", "kmod-amneziawg")
+        make_tar_ipk(self.directory / "luci-proto-amneziawg.ipk",
+                     "luci-proto-amneziawg", "all", "amneziawg-tools")
+        result = self.run_verifier(GOOD_ABI)
+        self.assertEqual(result.returncode, 0, result.stderr)
 
     def test_wrong_kernel_abi_is_rejected(self) -> None:
         result = self.run_verifier("6.6.159-1-" + "a" * 32)
