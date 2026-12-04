@@ -56,7 +56,7 @@ The fork's published generic releases are not assumed compatible with ImmortalWr
 
 ## Zapret Manager / Steer integration
 
-The user's installed manager is StressOzz/Zapret-Manager:
+The target setup uses StressOzz/Zapret-Manager:
 https://github.com/StressOzz/Zapret-Manager
 
 Its backend accepts an existing interface whose UCI protocol is `amneziawg` through Steer's `warp_iface` mode. ImmortalAmnezia therefore supplies the native AWG stack; it does not replace or patch Steer.
