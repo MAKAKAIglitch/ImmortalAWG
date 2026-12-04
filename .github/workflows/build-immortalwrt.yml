@@ -129,7 +129,7 @@ jobs:
           PY
           grep -F "PKG_SOURCE_VERSION:=$AWG_KERNEL_SOURCE_COMMIT" package/immortal-amnezia/kmod-amneziawg/Makefile
           grep -F "PKG_SOURCE_VERSION:=$AWG_TOOLS_SOURCE_COMMIT" package/immortal-amnezia/amneziawg-tools/Makefile
-          for pkg in kmod-amneziawg amneziawg-tools luci-proto-amneziawg; do
+          for pkg in kmod-amneziawg amneziawg-tools luci-proto-amneziawg luci-lib-uqr resolveip; do
             sed -i -E "/^(# )?CONFIG_PACKAGE_${pkg}(=| is not set)/d" .config
             printf "CONFIG_PACKAGE_%s=m\\n" "$pkg" >> .config
           done
