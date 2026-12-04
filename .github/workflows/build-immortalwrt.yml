@@ -40,6 +40,9 @@ jobs:
             rsync unzip zlib1g-dev file wget curl xz-utils zstd \
             subversion swig time xsltproc
 
+      - name: Test IPK ABI verifier
+        run: python3 -m unittest discover -s tests -v
+
       - name: Validate requested target and ABI
         shell: bash
         run: |
