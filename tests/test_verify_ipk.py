@@ -75,7 +75,12 @@ class VerifyIpkTests(unittest.TestCase):
         make_ipk(self.directory / "amneziawg-tools.ipk", "amneziawg-tools",
                  "aarch64_generic", "kmod-amneziawg")
         make_ipk(self.directory / "luci-proto-amneziawg.ipk",
-                 "luci-proto-amneziawg", "all", "amneziawg-tools")
+                 "luci-proto-amneziawg", "all",
+                 "amneziawg-tools luci-lib-uqr resolveip")
+        make_ipk(self.directory / "luci-lib-uqr.ipk", "luci-lib-uqr",
+                 "all", "libc")
+        make_ipk(self.directory / "resolveip.ipk", "resolveip",
+                 "aarch64_generic", "libc")
 
     def tearDown(self) -> None:
         self.temp.cleanup()
@@ -100,9 +105,20 @@ class VerifyIpkTests(unittest.TestCase):
         make_tar_ipk(self.directory / "amneziawg-tools.ipk", "amneziawg-tools",
                      "aarch64_generic", "kmod-amneziawg")
         make_tar_ipk(self.directory / "luci-proto-amneziawg.ipk",
-                     "luci-proto-amneziawg", "all", "amneziawg-tools")
+                     "luci-proto-amneziawg", "all",
+                     "amneziawg-tools luci-lib-uqr resolveip")
+        make_tar_ipk(self.directory / "luci-lib-uqr.ipk", "luci-lib-uqr",
+                     "all", "libc")
+        make_tar_ipk(self.directory / "resolveip.ipk", "resolveip",
+                     "aarch64_generic", "libc")
         result = self.run_verifier(GOOD_ABI)
         self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_missing_luci_runtime_dependency_is_rejected(self) -> None:
+        (self.directory / "resolveip.ipk").unlink()
+        result = self.run_verifier(GOOD_ABI)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("Missing required packages: resolveip", result.stderr)
 
     def test_wrong_kernel_abi_is_rejected(self) -> None:
         result = self.run_verifier("6.6.159~" + "a" * 32 + "-r1")
