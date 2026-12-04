@@ -59,7 +59,7 @@ The fork's published generic releases are not assumed compatible with ImmortalWr
 The target setup uses StressOzz/Zapret-Manager:
 https://github.com/StressOzz/Zapret-Manager
 
-Its backend accepts an existing interface whose UCI protocol is `amneziawg` through Steer's `warp_iface` mode. ImmortalAmnezia therefore supplies the native AWG stack; it does not replace or patch Steer.
+Its backend accepts an existing interface whose UCI protocol is `amneziawg` through Steer's `warp_iface` mode. ImmortalAWG therefore supplies the native AWG stack; it does not replace or patch Steer.
 
 ## Mandatory compatibility gate
 
