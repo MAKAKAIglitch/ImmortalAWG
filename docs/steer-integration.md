@@ -1,54 +1,61 @@
 # Steer integration through Zapret Manager
 
-## Confirmed upstream
+## Confirmed support in Zapret Manager
 
 The user's Steer is installed and managed by **StressOzz/Zapret-Manager**:
 https://github.com/StressOzz/Zapret-Manager
 
-The Zapret Manager documentation describes Steer as supporting a ready-made AmneziaWG interface as a selectable tunnel. The manager has a separate AmneziaWG page where the AWG interface is created, repaired and managed; Steer routes selected services through that existing interface.
+The current Zapret Manager backend explicitly supports an existing AmneziaWG interface as Steer's external tunnel:
 
-Therefore ImmortalAmnezia's primary responsibility is to provide a working native AmneziaWG stack on the user's exact ImmortalWrt kernel. Do not fork, replace, reinstall, or patch Steer unless source inspection and a reproducible test prove a missing compatibility requirement.
+- The `steer_action warp_iface <interface>` action accepts an interface only when `network.<interface>.proto=amneziawg`.
+- `do_steer_warp_iface` sets the Steer tunnel mode to `iface:<interface>`, brings the existing AWG tunnel into use, and routes selected Steer services through it.
+- The UI labels this mode **«Интерфейс AmneziaWG»** and explains that the interface remains managed on the AmneziaWG tab; Steer does not delete or rewrite its configuration when switching modes.
+- The AWG interface is not created by Steer. It must first exist in netifd/UCI.
 
-## Components expected by Zapret Manager
+This is the exact integration the project needs. Do not patch or replace Steer.
 
-The upstream manager checks for these packages when deciding whether AmneziaWG is installed:
+## Packages required by Zapret Manager
 
+The manager checks for:
 - `kmod-amneziawg`
 - `amneziawg-tools`
 - `luci-proto-amneziawg`
 
-The manager also manages a separate AWG network interface in UCI (the upstream shell code checks `network.AWG`). The exact interface naming and configuration must be confirmed from the installed manager version before writing installation or migration scripts.
+It may also offer the optional Russian translation package `luci-i18n-amneziawg-ru`.
 
-## Intended user workflow
+The backend's `_st_install_awg` routine returns immediately when the kernel module is loaded, the `awg` command exists, and the netifd protocol file is present. If the required stack is missing, it attempts to download packages from its configured standard OpenWrt release mirrors. ImmortalAmnezia must therefore install the complete native stack first, so Steer can use it without attempting an incompatible standard-OpenWrt kmod download.
 
-1. Install the ABI-matched `kmod-amneziawg` package.
-2. Install compatible `amneziawg-tools` and `luci-proto-amneziawg`.
-3. Use Zapret Manager's existing AmneziaWG page to create and bring up the AWG interface.
-4. Open Steer → Connection and select the existing AmneziaWG interface as the tunnel.
-5. Verify a selected service is routed through AWG while unrelated traffic remains direct.
+## Expected user workflow
+
+1. Install the ABI-matched `kmod-amneziawg`, `amneziawg-tools`, and `luci-proto-amneziawg` packages.
+2. Load the native module and confirm `awg` works.
+3. In Zapret Manager → AmneziaWG, create the AWG interface and load the user's `.conf`.
+4. In Zapret Manager → Steer → WARP, choose **«Интерфейс AmneziaWG»** and select the interface created in the AmneziaWG tab.
+5. Select the services that should pass through Steer. Steer routes those services through the selected AWG interface.
+6. Verify that the AWG interface stays managed by the AmneziaWG page and that Steer does not recreate or delete it.
 
 ## Non-goals
 
-- Do not implement another Steer UI.
-- Do not replace Zapret Manager.
-- Do not rewrite Steer routing rules or its configuration.
-- Do not remove/recreate the user's existing Steer sections.
-- Do not modify Zapret Manager backups, schedules, DNS, firewall or unrelated settings.
-- Do not create a second AWG interface if the manager already owns one.
+- Do not implement another Steer UI or a new routing manager.
+- Do not patch or replace Steer.
+- Do not overwrite the user's existing Steer sections or service selections.
+- Do not delete/recreate the AWG interface owned by Zapret Manager's AmneziaWG page.
+- Do not modify Zapret Manager backups, DNS, firewall or unrelated settings.
 
 ## Validation checklist
 
 - [ ] The generated kernel module's exact `kernel (= ...)` dependency equals the router's installed kernel package version.
 - [ ] `modprobe amneziawg` succeeds and the module is listed by `lsmod`.
 - [ ] `awg version` and `awg show` work.
-- [ ] Zapret Manager recognizes all three packages as installed.
+- [ ] `/lib/netifd/proto/amneziawg.sh` exists.
+- [ ] Zapret Manager recognizes all three required packages as installed.
 - [ ] Zapret Manager's AmneziaWG page can create and start an AWG interface.
-- [ ] The existing Steer UI lists that AWG interface as a selectable tunnel.
-- [ ] A test service selected in Steer actually exits through AWG.
+- [ ] Steer's **«Интерфейс AmneziaWG»** mode accepts that interface.
+- [ ] Selected services actually exit through AWG.
 - [ ] Existing Steer configuration and Zapret Manager settings remain unchanged.
 
-## Source references
+## Source locations checked
 
-- Zapret Manager: https://github.com/StressOzz/Zapret-Manager
-- Its README describes Steer's AmneziaWG interface selection and the separate AmneziaWG management page.
-- Its installer source checks for `amneziawg-tools`, `luci-proto-amneziawg`, and `kmod-amneziawg` as the installed AWG stack.
+- https://github.com/StressOzz/Zapret-Manager/blob/main/Zapret-Manager.sh
+- https://github.com/StressOzz/Zapret-Manager/blob/main/ZapretManager_LuCI.sh
+- https://github.com/2Grey/awg-openwrt
