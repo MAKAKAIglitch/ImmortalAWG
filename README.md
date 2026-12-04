@@ -50,7 +50,7 @@ Workflow:
 2. Собирает `kmod-amneziawg`, `amneziawg-tools` и `luci-proto-amneziawg`.
 3. Извлекает IPK control metadata, проверяет архитектуру и точное `Depends: kernel (= ...)`; необязательный русский LuCI-перевод проверяется, если собран.
 4. Завершает сборку ошибкой, если ABI отличается от указанного. Несовместимые пакеты не загружаются как артефакты.
-5. При успехе сохраняет IPK и `BUILD-INFO.txt` как Actions artifact.
+5. При успехе сохраняет IPK и `BUILD-INFO.txt` как Actions artifact; build info содержит SHA-256 исходного SDK, build-конфигурации, feed revisions и каждого IPK.
 
 Запуск: **Actions → Build AmneziaWG for ImmortalWrt → Run workflow**. Значение ABI уже заполнено для текущего роутера.
 
