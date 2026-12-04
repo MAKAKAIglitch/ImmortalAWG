@@ -73,6 +73,9 @@ jobs:
           curl --fail --location --retry 3 --retry-all-errors "$BASE/config.buildinfo" -o config.buildinfo
           grep -F "  config.buildinfo" sha256sums > config.sha256
           sha256sum --check config.sha256
+          curl --fail --location --retry 3 --retry-all-errors "$BASE/feeds.buildinfo" -o feeds.buildinfo
+          grep -F "  feeds.buildinfo" sha256sums > feeds.sha256
+          sha256sum --check feeds.sha256
           mkdir sdk
           case "$SDK_FILE" in
             *.tar.zst) tar --zstd -xf "$SDK_FILE" -C sdk ;;
@@ -102,6 +105,7 @@ jobs:
           cd "$SDK_DIR"
           test -s "$GITHUB_WORKSPACE/config.buildinfo" || { echo "::error::Official release config.buildinfo is missing"; exit 1; }
           cp "$GITHUB_WORKSPACE/config.buildinfo" .config
+          cp "$GITHUB_WORKSPACE/feeds.buildinfo" feeds.conf
           ./scripts/feeds update -a
           ./scripts/feeds install -a
           mkdir -p package/immortal-amnezia
