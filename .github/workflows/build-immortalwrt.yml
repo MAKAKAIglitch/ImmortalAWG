@@ -170,7 +170,11 @@ jobs:
             echo "AWG package recipes: 2Grey/awg-openwrt@$AWG_COMMIT"
             echo "AWG kernel source: amnezia-vpn/amneziawg-linux-kernel-module@$AWG_KERNEL_SOURCE_COMMIT"
             echo "AWG tools source: amnezia-vpn/amneziawg-tools@$AWG_TOOLS_SOURCE_COMMIT"
+            echo "SDK archive: $SDK_FILE"
+            echo "Official build inputs SHA-256:"
+            sha256sum "$SDK_FILE" config.buildinfo feeds.buildinfo
             echo
+            echo "Built IPK SHA-256:"
             sha256sum dist/*.ipk
           } > dist/BUILD-INFO.txt
 
