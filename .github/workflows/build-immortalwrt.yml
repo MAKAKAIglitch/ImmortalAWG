@@ -117,8 +117,24 @@ jobs:
           cp -a "$GITHUB_WORKSPACE/awg-upstream/kmod-amneziawg" package/immortal-amnezia/
           cp -a "$GITHUB_WORKSPACE/awg-upstream/amneziawg-tools" package/immortal-amnezia/
           cp -a "$GITHUB_WORKSPACE/awg-upstream/luci-proto-amneziawg" package/immortal-amnezia/
-          sed -i "s#^PKG_SOURCE_VERSION:=v3.1.20261113-02$#PKG_SOURCE_VERSION:=$AWG_KERNEL_SOURCE_COMMIT#" package/immortal-amnezia/kmod-amneziawg/Makefile
-          sed -i "s#^PKG_SOURCE_VERSION:=v\$(PKG_VERSION)$#PKG_SOURCE_VERSION:=$AWG_TOOLS_SOURCE_COMMIT#" package/immortal-amnezia/amneziawg-tools/Makefile
+          python3 - package/immortal-amnezia/kmod-amneziawg/Makefile 'PKG_SOURCE_VERSION:=v3.1.20261113-02' "$AWG_KERNEL_SOURCE_COMMIT" <<'PY'
+          from pathlib import Path
+          import sys
+          path, old, new = Path(sys.argv[1]), sys.argv[2], sys.argv[3]
+          content = path.read_text()
+          if content.count(old) != 1:
+              raise SystemExit(f"Expected exactly one source pin in {path}")
+          path.write_text(content.replace(old, f"PKG_SOURCE_VERSION:={new}"))
+          PY
+          python3 - package/immortal-amnezia/amneziawg-tools/Makefile 'PKG_SOURCE_VERSION:=v$(PKG_VERSION)' "$AWG_TOOLS_SOURCE_COMMIT" <<'PY'
+          from pathlib import Path
+          import sys
+          path, old, new = Path(sys.argv[1]), sys.argv[2], sys.argv[3]
+          content = path.read_text()
+          if content.count(old) != 1:
+              raise SystemExit(f"Expected exactly one source pin in {path}")
+          path.write_text(content.replace(old, f"PKG_SOURCE_VERSION:={new}"))
+          PY
           grep -F "PKG_SOURCE_VERSION:=$AWG_KERNEL_SOURCE_COMMIT" package/immortal-amnezia/kmod-amneziawg/Makefile
           grep -F "PKG_SOURCE_VERSION:=$AWG_TOOLS_SOURCE_COMMIT" package/immortal-amnezia/amneziawg-tools/Makefile
           for pkg in kmod-amneziawg amneziawg-tools luci-proto-amneziawg; do
