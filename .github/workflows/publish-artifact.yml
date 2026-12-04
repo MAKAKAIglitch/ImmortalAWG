@@ -93,7 +93,7 @@ jobs:
 
           contents="$(unzip -Z1 "$asset")"
           for package in kmod-amneziawg amneziawg-tools luci-proto-amneziawg luci-lib-uqr resolveip; do
-            grep -Eq "^$package_[^/]+\.ipk$" <<<"$contents" || {
+            grep -Eq "^${package}_[^/]+\.ipk$" <<<"$contents" || {
               echo "::error::Required package $package is missing"
               exit 1
             }
