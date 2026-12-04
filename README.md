@@ -1,4 +1,4 @@
-# ImmortalAmnezia
+# ImmortalAWG
 
 Проект для воспроизводимой сборки набора **нативных AmneziaWG IPK-пакетов** для ImmortalWrt 24.10.7. Проверенная целевая платформа — FriendlyElec NanoPi R3S (RK3566).
 
