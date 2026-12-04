@@ -122,7 +122,7 @@ jobs:
       - name: Create GitHub Release
         shell: bash
         env:
-          HEAD_SHA: ${{ steps.source.outputs.head_sha }}
+          BUILD_SHA: ${{ steps.source.outputs.head_sha }}
           RUN_NUMBER: ${{ steps.source.outputs.run_number }}
           ASSET: ${{ steps.artifact.outputs.asset }}
         run: |
@@ -133,7 +133,7 @@ jobs:
             exit 1
           fi
 
-          cat > RELEASE-NOTES.md <<'EOF'
+          cat > RELEASE-NOTES.md <<EOF
           ## ImmortalAmnezia — ImmortalWrt 24.10.7 / rockchip-armv8
 
           This release contains the verified AmneziaWG IPK bundle and SHA-256 checksums.
@@ -144,12 +144,15 @@ jobs:
 
           Before installation, compare this with the `Version` field from `opkg status kernel` on the target device. A matching CPU architecture or kernel release number alone is not sufficient. Never bypass an ABI mismatch with force-dependency options.
 
-          The bundle includes `BUILD-INFO.txt`, which records upstream commit pins and input/package hashes. Preserve upstream license notices; see `THIRD_PARTY_NOTICES.md` in the source repository.
+          The bundle includes `BUILD-INFO.txt`, which records upstream commit pins and input/package hashes.
+
+          Build source commit: $BUILD_SHA
+          Preserve upstream license notices; see `THIRD_PARTY_NOTICES.md` in the source repository.
           EOF
 
           gh release create "$tag" \
             "$ASSET#AmneziaWG IPK bundle (ZIP)" \
             "SHA256SUMS.txt#SHA-256 checksums" \
-            --target "$HEAD_SHA" \
+            --target "$GITHUB_SHA" \
             --title "ImmortalWrt 24.10.7 — rockchip/armv8 — build $RUN_NUMBER" \
             --notes-file RELEASE-NOTES.md
